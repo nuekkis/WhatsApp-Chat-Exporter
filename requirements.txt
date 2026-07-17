@@ -1,0 +1,2 @@
+# Core has zero runtime dependencies; PDF output needs weasyprint:
+#   pip install wa-exporter[pdf]

@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wa-exporter"
+version = "1.0.0"
+description = "Turn a WhatsApp 'Export chat' .txt file into an offline, privacy-first HTML, JSON or PDF archive."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "nuekkis" }]
+keywords = [
+    "whatsapp", "whatsapp-chat", "chat-export", "chat-history",
+    "export-whatsapp", "backup", "archive", "html", "pdf",
+    "cli", "command-line", "offline", "privacy", "forensics",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Text Processing",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["weasyprint>=57"]
+test = ["pytest>=7.0", "pytest-cov>=4.0"]
+dev = ["black", "ruff", "mypy", "build"]
+
+[project.scripts]
+wa-exporter = "wa_exporter.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/nuekkis/WhatsApp-Chat-Exporter"
+Repository = "https://github.com/nuekkis/WhatsApp-Chat-Exporter"
+Issues = "https://github.com/nuekkis/WhatsApp-Chat-Exporter/issues"
+
+[tool.setuptools.packages.find]
+include = ["wa_exporter*"]
